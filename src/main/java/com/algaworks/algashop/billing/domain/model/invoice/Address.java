@@ -26,9 +26,6 @@ public class Address {
     public Address(String street, String number, String complement, String neighborhood, String city, String state, String zipCode) {
         FieldValidations.requiresNonBlank(street);
         FieldValidations.requiresNonBlank(number);
-        // complement e OPCIONAL (casa, sem apartamento): o contrato nao o lista em required,
-        // o AddressSnapshot do comando nao tem @NotBlank e a coluna aceita nulo. Exigir aqui
-        // derrubava o IssueInvoice de todo pedido sem complemento (NPE -> retries -> DLT).
         FieldValidations.requiresNonBlank(neighborhood);
         FieldValidations.requiresNonBlank(city);
         FieldValidations.requiresNonBlank(state);
